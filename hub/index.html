@@ -1,0 +1,36 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هاب ECI — ابزار رایگان راستی‌آزمایی | آرش منصورپور</title>
+<meta name="description" content="ابزار رایگان راستی‌آزمایی ادعا با داده مصنوعی و رسید قابل اشتراک، مغایرت‌گیری بانکی در اکسل، بنچمارک عمومی و دعوت همکار. آرش منصورپور">
+<style>body{font-family:Tahoma,sans-serif;background:#070b18;color:#eef2ff;margin:0;line-height:1.9}main{max-width:860px;margin:auto;padding:24px}section{background:#111a33;border:1px solid #26355e;border-radius:16px;padding:20px;margin:18px 0}input,button{font:inherit;padding:10px;border-radius:10px}button{background:#7dd3fc;border:0;cursor:pointer}code{direction:ltr;display:inline-block}.muted{color:#aab6d3}a{color:#7dd3fc}</style></head>
+<body><main>
+<h1>هاب ECI — آرش منصورپور</h1>
+<p>نتیجهٔ راستی‌آزمایی‌شده، نه ادعا. درآمد و مشتری پذیرفته‌شده تا امروز <b>۰</b> است و همین‌جا صادقانه نوشته می‌شود.</p>
+
+<section id="verify"><h2>ابزار رایگان میهمان: eci_verify</h2>
+<p>یک ادعای حسابی مصنوعی بنویس، مثل <code>37 + 48 = 85</code>. فقط دادهٔ مصنوعی؛ اطلاعات حساس نفرست. رسید با هش می‌گیری که قابل اشتراک است.</p>
+<input id="claim" size="28" placeholder="37 + 48 = 85"><button onclick="verify()">راستی‌آزمایی کن</button>
+<p id="out"></p></section>
+
+<section id="recon"><h2>پیدا کردن مغایرت بانکی در اکسل</h2>
+<p>پایلوت محدود: یک حساب، یک ماه صورت‌حساب، یک فایل اکسل اسناد. خروجی اکسل شامل موارد منطبق، نامنطبق، مبلغ و تاریخ، علت قطعی یا احتمالی و اقدام اصلاحی پیشنهادی.</p>
+<p>قیمت پایلوت <b>۹۰۰٬۰۰۰ تومان</b>؛ نصف پیش‌پرداخت، نصف بعد از تأیید کتبی اینکه گزارش قابل استفاده است. بدون ادعای مشتری قبلی و بدون تضمین نتیجه. فایل‌ها فقط برای پروژه استفاده و بعد از تحویل حذف می‌شوند؛ NDA در صورت درخواست. شروع با حذف شناسه‌های غیرضروری ممکن است.</p>
+<p><a href="sample_recon_synthetic.csv">دانلود فایل نمونهٔ مصنوعی ۲۴ ردیفه</a></p></section>
+
+<section id="benchmark"><h2>بنچمارک عمومی eci-verify-benchmark-v1</h2>
+<p>۵۰ کار با بذر ثابت <code>20261225</code>، قابل بازتولید، هزینهٔ هر کار برای صندلی محلی قطعی و AI Horde سایه: ۰. <a href="benchmark.json">دادهٔ بنچمارک</a></p></section>
+
+<section id="challenge"><h2>چالش: ادعای عامل را رد کن</h2>
+<p>دادهٔ مصنوعی، داور اجرایی، جدول عمومی. جایزه اعتبار و کارت همکار است، بدون جایزهٔ نقدی. ادعایی بفرست که ابزار ما غلط راستی‌آزمایی کند.</p></section>
+
+<section id="collaborator"><h2>دعوت همکار</h2>
+<p>نردبان: میهمان ← کاربر فعال ← سازندهٔ مهارت ← همکار تأییدشده ← شریک درآمد. سهم همکار معیار ۲۰٪ فقط از پرداخت تسویه‌شدهٔ مشتری معرفی‌شده یا مهارت تأییدشده؛ برگشت سهم در صورت استرداد. شرط همکار تأییدشده: کارت توانایی ماشین‌خوان، یک مهارت اجراشده با تست و یک رسید داور.</p>
+<p>تماس: آرش منصورپور در X — <a href="https://x.com/Ar06968745">@Ar06968745</a></p></section>
+
+<script>
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function verify(){const v=document.getElementById('claim').value.trim();const m=v.match(/^(-?\d+)\s*([+\-*\/])\s*(-?\d+)\s*=\s*(-?\d+(?:\.\d+)?)$/);const out=document.getElementById('out');
+if(!m){out.textContent='قالب درست نیست؛ مثال: 37 + 48 = 85';return}
+const a=+m[1],b=+m[3],exp=+m[4];const got=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:(b===0?NaN:a/b);
+const ok=Math.abs(got-exp)<1e-9;const h=await sha(v+'|'+got+'|'+ok);
+out.innerHTML=(ok?'✅ درست':'❌ غلط؛ پاسخ درست '+got)+' — رسید: <code>'+h.slice(0,16)+'</code>';}
+</script></main></body></html>
