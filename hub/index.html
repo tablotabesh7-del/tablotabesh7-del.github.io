@@ -1,46 +1,286 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>هاب ECI — ابزار رایگان راستی‌آزمایی | آرش منصورپور</title>
-<meta name="description" content="ابزار رایگان راستی‌آزمایی ادعا با داده مصنوعی و رسید قابل اشتراک، مغایرت‌گیری بانکی در اکسل، بنچمارک عمومی و دعوت همکار. آرش منصورپور">
-<style>body{font-family:Tahoma,sans-serif;background:#070b18;color:#eef2ff;margin:0;line-height:1.9}main{max-width:860px;margin:auto;padding:24px}section{background:#111a33;border:1px solid #26355e;border-radius:16px;padding:20px;margin:18px 0}input,button{font:inherit;padding:10px;border-radius:10px}button{background:#7dd3fc;border:0;cursor:pointer}code{direction:ltr;display:inline-block}.muted{color:#aab6d3}a{color:#7dd3fc}table{border-collapse:collapse;width:100%;margin:12px 0}th,td{border:1px solid #26355e;padding:6px 10px;text-align:center}th{background:#182446}</style></head>
-<body><main>
-<h1>هاب ECI — آرش منصورپور</h1>
-<p>نتیجهٔ راستی‌آزمایی‌شده، نه ادعا. درآمد و مشتری پذیرفته‌شده تا امروز <b>۰</b> است و همین‌جا صادقانه نوشته می‌شود.</p>
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>هاب ECI: ابزار دقیق راستی‌آزمایی ادعا | آرش منصورپور</title>
+<meta name="description" content="ابزار رایگان راستی‌آزمایی دقیق ادعاهای حسابی با دادهٔ مصنوعی، رسید SHA-256 و لینک اشتراک. بنچمارک عمومی v3، ۴۸ تست همخوانی، پایلوت مغایرت‌گیری بانکی و دعوت همکار. آرش منصورپور.">
+<meta name="theme-color" content="#070b18">
+<meta property="og:title" content="هاب ECI: ابزار دقیق راستی‌آزمایی ادعا">
+<meta property="og:description" content="ادعا را با حساب دقیق بسنج، نه با حدس. دادهٔ مصنوعی، رسید قابل اشتراک، بدون ادعای AGI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tablotabesh7-del.github.io/hub/">
+<meta property="og:locale" content="fa_IR">
+<link rel="canonical" href="https://tablotabesh7-del.github.io/hub/">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="هاب ECI">
+      <span class="brand-mark">ECI</span>
+      <span>هاب ECI</span>
+    </a>
+    <nav class="nav-links" aria-label="پیمایش اصلی">
+      <a href="#verify">راستی‌آزمایی</a>
+      <a href="#benchmark">بنچمارک</a>
+      <a href="#recon">مغایرت بانکی</a>
+      <a href="#challenge">چالش</a>
+      <a href="#collaborator">همکاری</a>
+      <a class="nav-cta" href="tests.html">تست‌های همخوانی</a>
+    </nav>
+  </div>
+</header>
 
-<section id="verify"><h2>ابزار رایگان میهمان: eci_verify</h2>
-<p>یک ادعای حسابی مصنوعی بنویس، مثل <code>37 + 48 = 85</code>. فقط دادهٔ مصنوعی؛ اطلاعات حساس نفرست. رسید با هش می‌گیری که قابل اشتراک است.</p>
-<input id="claim" size="28" placeholder="37 + 48 = 85"><button onclick="verify()">راستی‌آزمایی کن</button>
-<p id="out"></p></section>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">ECI · ابزار عمومی راستی‌آزمایی · نسخهٔ ۳.۰.۰</p>
+        <h1 id="hero-title">ادعا را با <span>حساب دقیق</span> بسنج، نه با حدس.</h1>
+        <p class="lead">یک معادلهٔ حسابی بنویس؛ موتور <code>eci-exact-arithmetic-v3</code> آن را با کسرهای دقیق می‌سنجد، اختلاف دو طرف را نشان می‌دهد و رسید SHA-256 قابل اشتراک می‌سازد. همه‌چیز در مرورگر تو اجرا می‌شود و داده‌ای به سرور فرستاده نمی‌شود.</p>
+        <div class="chips" aria-label="وضعیت صادقانه">
+          <span class="chip live"><strong>ابزار زنده:</strong> اجرا در مرورگر</span>
+          <span class="chip"><strong>دادهٔ مصنوعی</strong> فقط</span>
+          <span class="chip"><strong>درآمد:</strong> ۰ تومان</span>
+          <span class="chip"><strong>مشتری پذیرفته‌شده:</strong> ۰</span>
+          <span class="chip"><strong>ادعای AGI:</strong> نداریم</span>
+        </div>
+      </div>
+      <aside class="status-panel" aria-label="خلاصهٔ وضعیت">
+        <h2>وضعیت صادقانه، امروز</h2>
+        <ul class="status-list">
+          <li><span>درآمد و مشتری پذیرفته‌شده</span><b class="zero">۰</b></li>
+          <li><span>کاربر بیرونی ثبت‌شده</span><b class="zero">۰</b></li>
+          <li><span>موتور فعال</span><b>v3.0.0</b></li>
+          <li><span>بردارهای همخوانی</span><b>۴۸ مورد</b></li>
+          <li><span>بنچمارک</span><b>۱۰۰ ادعا، ۱۰ دسته</b></li>
+        </ul>
+        <p class="status-note">این صفحه هیچ اسکریپت، فونت یا درخواست شبکهٔ خارجی ندارد. ورودی حساس رد می‌شود و تاریخچه فقط در همین مرورگر می‌ماند. ادعای درست یعنی دو طرف از نظر ریاضی برابرند؛ این ابزار زیرساخت درست‌بودن یک ادعای واقعی دربارهٔ جهان نیست.</p>
+      </aside>
+    </div>
+  </section>
 
-<section id="recon"><h2>پیدا کردن مغایرت بانکی در اکسل</h2>
-<p>پایلوت محدود: یک حساب، یک ماه صورت‌حساب، یک فایل اکسل اسناد. خروجی اکسل شامل موارد منطبق، نامنطبق، مبلغ و تاریخ، علت قطعی یا احتمالی و اقدام اصلاحی پیشنهادی.</p>
-<p>قیمت پایلوت <b>۹۰۰٬۰۰۰ تومان</b>؛ نصف پیش‌پرداخت، نصف بعد از تأیید کتبی اینکه گزارش قابل استفاده است. بدون ادعای مشتری قبلی و بدون تضمین نتیجه. فایل‌ها فقط برای پروژه استفاده و بعد از تحویل حذف می‌شوند؛ NDA در صورت درخواست. شروع با حذف شناسه‌های غیرضروری ممکن است.</p>
-<p><a href="sample_recon_synthetic.csv">دانلود فایل نمونهٔ مصنوعی ۲۴ ردیفه</a></p></section>
+  <section class="card" id="verify" aria-labelledby="verify-title">
+    <div class="section-head">
+      <div>
+        <h2 id="verify-title">راستی‌آزمایی دقیق ادعای حسابی</h2>
+        <p>معادله را کامل بنویس، یا عبارت را در کادر ادعا و سمت راست را در کادر اختیاری بگذار. ارقام فارسی، عربی و نویسه‌های تمام‌عرض هم پذیرفته می‌شوند.</p>
+      </div>
+      <span class="badge ok">رایگان · بدون ثبت‌نام</span>
+    </div>
 
-<section id="benchmark"><h2>بنچمارک عمومی eci-verify-benchmark-v2</h2>
-<p>۵۰ ادعای حسابی مصنوعی با بذر ثابت <code>20261226</code>: ۲۵ ادعای درست و ۲۵ ادعای غلط. پاسخ‌دهندهٔ واقعی <code>verify_claim</code> هر ۵۰ مورد را درست تشخیص می‌دهد؛ دو خط پایهٔ ساده فقط ۲۵ از ۵۰ را می‌گیرند.</p>
-<table>
-<thead><tr><th>سنجه</th><th>درست از ۵۰</th><th>دقت</th><th>دقت متوازن</th></tr></thead>
-<tbody>
-<tr><td><code>verify_claim</code></td><td>۵۰</td><td>۱۰۰٪</td><td>۱۰۰٪</td></tr>
-<tr><td><code>always_accept</code></td><td>۲۵</td><td>۵۰٪</td><td>۵۰٪</td></tr>
-<tr><td><code>always_reject</code></td><td>۲۵</td><td>۵۰٪</td><td>۵۰٪</td></tr>
-</tbody></table>
-<p>روش، کد و تست‌ها: <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">ECI-Showcase PR #24</a> · <a href="benchmark.json">دادهٔ و نتیجهٔ JSON</a>.</p>
-<p class="muted">نسخهٔ ۱ منسوخ شد: هر ۵۰ ادعای آن درست بود، پس پاسخ‌دهندهٔ همیشه‌قبول هم ۵۰/۵۰ می‌گرفت. این یک آزمون دود حسابی مصنوعی است، نه ادعای هوش عمومی یا هستهٔ خصوصی ECI؛ زمان‌بندی به ماشین وابسته است و شاهد داخلی تا بازتولید مستقل وزن ۰ دارد.</p></section>
+    <div class="verifier-grid">
+      <form id="verify-form" novalidate>
+        <label class="field-label" for="claim">ادعای حسابی (معادله یا عبارت)</label>
+        <textarea class="claim-input" id="claim" name="claim" rows="2" placeholder="0.1 + 0.2 = 0.3" spellcheck="false" autocomplete="off" autocapitalize="off" dir="ltr" aria-describedby="claim-hint"></textarea>
+        <p class="field-hint" id="claim-hint">مثال‌ها: <code>0.1 + 0.2 = 0.3</code> · <code>(2 + 3) * 4 = 20</code> · <code>37 + 48</code> با سمت راست <code>85</code>. Enter برای اجرا، Shift+Enter برای خط جدید.</p>
 
-<section id="challenge"><h2>چالش: ادعای عامل را رد کن</h2>
-<p>دادهٔ مصنوعی، داور اجرایی، جدول عمومی. جایزه اعتبار و کارت همکار است، بدون جایزهٔ نقدی. ادعایی بفرست که ابزار ما غلط راستی‌آزمایی کند.</p></section>
+        <div class="split-fields">
+          <div>
+            <label class="field-label" for="expected">سمت راست (اختیاری)</label>
+            <input class="expected-input" id="expected" name="expected" type="text" placeholder="85" spellcheck="false" autocomplete="off" autocapitalize="off" dir="ltr" aria-describedby="expected-hint">
+          </div>
+          <div></div>
+        </div>
+        <p class="field-hint" id="expected-hint">فقط وقتی پر کن که ادعا علامت <code>=</code> ندارد. اگر معادله کامل باشد، همین کادر نادیده گرفته می‌شود.</p>
 
-<section id="collaborator"><h2>دعوت همکار</h2>
-<p>نردبان: میهمان ← کاربر فعال ← سازندهٔ مهارت ← همکار تأییدشده ← شریک درآمد. آزمایش سهم هاب: ۵٪ از پرداخت تسویه‌شدهٔ کار تأییدشده به‌علاوهٔ کارمزد ثابت تأیید/پلتفرم برای هر کار تأییدشده (مبلغ در مرحلهٔ آزمایش و نامشخص). معیار ۲۰٪ قبلی حذف شد. فقط پرداخت تسویه‌شده و مسیر قانونی؛ درآمد هنوز ۰ است، پس این یک آزمایش است نه تعهد.</p>
-<p>شرط همکار تأییدشده: کارت توانایی ماشین‌خوان، یک مهارت اجراشده با تست و یک رسید داور.</p>
-<p>تماس: آرش منصورپور در X — <a href="https://x.com/Ar06968745">@Ar06968745</a></p></section>
+        <div class="actions">
+          <button class="btn btn-primary" id="verify-btn" type="submit">راستی‌آزمایی کن</button>
+          <button class="btn btn-ghost" id="clear-btn" type="button">پاک کردن</button>
+        </div>
 
-<script>
-async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-async function verify(){const v=document.getElementById('claim').value.trim();const m=v.match(/^(-?\d+)\s*([+\-*\/])\s*(-?\d+)\s*=\s*(-?\d+(?:\.\d+)?)$/);const out=document.getElementById('out');
-if(!m){out.textContent='قالب درست نیست؛ مثال: 37 + 48 = 85';return}
-const a=+m[1],b=+m[3],exp=+m[4];const got=m[2]==='+'?a+b:m[2]==='-'?a-b:m[2]==='*'?a*b:(b===0?NaN:a/b);
-const ok=Math.abs(got-exp)<1e-9;const h=await sha(v+'|'+got+'|'+ok);
-out.innerHTML=(ok?'✅ درست':'❌ غلط؛ پاسخ درست '+got)+' — رسید: <code>'+h.slice(0,16)+'</code>';}
-</script></main></body></html>
+        <div class="examples" aria-label="نمونه‌های آماده">
+          <span class="examples-label">نمونه:</span>
+          <button class="example-btn" type="button" data-claim="0.1 + 0.2 = 0.3">0.1 + 0.2 = 0.3</button>
+          <button class="example-btn" type="button" data-claim="37 + 48 = 86">37 + 48 = 86</button>
+          <button class="example-btn" type="button" data-claim="(2 + 3) * 4 = 20">(2 + 3) * 4 = 20</button>
+          <button class="example-btn" type="button" data-claim="1 / 3 + 1 / 3 + 1 / 3 = 1">1 / 3 + 1 / 3 + 1 / 3 = 1</button>
+          <button class="example-btn" type="button" data-claim="۲٫۵ × ۴ = ۱۰">۲٫۵ × ۴ = ۱۰</button>
+          <button class="example-btn" type="button" data-claim="37 + 48" data-expected="85">37 + 48 = ?</button>
+          <button class="example-btn" type="button" data-claim="999999999999999 = -999999999999999">999999999999999 = -999999999999999</button>
+          <button class="example-btn" type="button" data-claim="1 / 0 = 0">1 / 0 = 0</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="result-card" id="result-card" data-verdict="" aria-live="polite" aria-atomic="true">
+          <div class="result-empty">
+            <strong>هنوز چیزی راستی‌آزمایی نشده است.</strong>
+            یک معادله بنویس یا یکی از نمونه‌های آماده را انتخاب کن تا نتیجه، مقادیر دقیق و رسید را ببینی.
+          </div>
+        </div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="history" aria-labelledby="history-title">
+      <div class="history-head">
+        <h3 id="history-title">تاریخچهٔ محلی این مرورگر</h3>
+        <button class="btn btn-ghost btn-small" id="clear-history" type="button">پاک کردن تاریخچه</button>
+      </div>
+      <p class="history-empty" id="history-empty">هنوز موردی در این مرورگر ذخیره نشده است. حداکثر ۱۲ مورد نگه داشته می‌شود و ورودی حساس هرگز ذخیره نمی‌شود.</p>
+      <ul class="history-list" id="history-list"></ul>
+    </div>
+
+    <details>
+      <summary>مشخصات فنی و محدودیت‌های موتور v3</summary>
+      <ul>
+        <li>عملگرها: جمع، تفریق، ضرب، تقسیم، پرانتز، علامت یکانی و اعداد اعشاری. تابع، درصد، واحد پول یا متغیر پشتیبانی نمی‌شود.</li>
+        <li>محاسبه با کسرهای دقیق و کاهش‌یافته انجام می‌شود. اگر قدر مطلق صورت یا مخرج از ۱۰<sup>۱۵</sup> بیشتر شود، نتیجه <code>invalid_claim</code> با دلیل <code>overflow</code> است؛ تقسیم بر صفر هم نامعتبر است.</li>
+        <li>طول ورودی نرمال‌شده حداکثر ۲۰۰ نویسه است. تعداد علامت <code>=</code> باید دقیقاً یکی باشد.</li>
+        <li>ورودی حساس مثل رمز، کلید API، ایمیل یا ۱۶ رقم پشت‌سرهم با دلیل دقیق رد می‌شود، در پاسخ بازتاب داده نمی‌شود، در تاریخچه و لینک اشتراک قرار نمی‌گیرد.</li>
+        <li>رسید برای هر سه حالت صادر می‌شود: پاسخ درست، پاسخ غلط و ورودی نامعتبر. برای ورودی حساس رسید یکطرفه بدون هش ورودی صادر می‌شود. فرمول رسید در <a href="tests.html">صفحهٔ تست‌ها</a> و مخزن کد مستند است.</li>
+        <li>این ابزار یک بازبین حساب است، نه راستی‌آزمای واقعیت. «درست» یعنی دو طرف معادله دقیقاً برابرند.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="benchmark" aria-labelledby="benchmark-title">
+    <div class="section-head">
+      <div>
+        <h2 id="benchmark-title">بنچمارک عمومی eci-verify-benchmark-v3</h2>
+        <p>۱۰۰ ادعای حسابی مصنوعی با بذر ثابت <code>20261227</code> در ۱۰ دسته؛ در هر دسته ۵ ادعای درست و ۵ ادعای غلط. پاسخ‌دهندهٔ واقعی <code>verify_claim</code> هر ۱۰۰ مورد را درست تشخیص می‌دهد و ۱۴/۱۴ آزمون مقاومت را می‌گذراند. سه خط پایه هم صادقانه گزارش شده‌اند.</p>
+      </div>
+      <span class="badge ok">۱۰۰/۱۰۰ برای موتور واقعی</span>
+    </div>
+
+    <div class="table-wrap" role="region" aria-label="جدول نتایج بنچمارک نسخهٔ ۳" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>پاسخ‌دهنده</th>
+            <th>TP</th>
+            <th>FN</th>
+            <th>FP</th>
+            <th>TN</th>
+            <th>درست از ۱۰۰</th>
+            <th>دقت</th>
+            <th>دقت متوازن</th>
+            <th>F1</th>
+            <th>MCC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="row-highlight">
+            <td class="ltr">verify_claim</td>
+            <td class="num">۵۰</td><td class="num">۰</td><td class="num">۰</td><td class="num">۵۰</td>
+            <td class="num">۱۰۰</td><td class="num">۱۰۰٪</td><td class="num">۱۰۰٪</td><td class="num">۱٫۰۰۰</td><td class="num">۱٫۰۰۰</td>
+          </tr>
+          <tr>
+            <td class="ltr">always_accept</td>
+            <td class="num">۵۰</td><td class="num">۰</td><td class="num">۵۰</td><td class="num">۰</td>
+            <td class="num">۵۰</td><td class="num">۵۰٪</td><td class="num">۵۰٪</td><td class="num">۰٫۶۶۷</td><td class="num">۰٫۰۰۰</td>
+          </tr>
+          <tr>
+            <td class="ltr">always_reject</td>
+            <td class="num">۰</td><td class="num">۵۰</td><td class="num">۰</td><td class="num">۵۰</td>
+            <td class="num">۵۰</td><td class="num">۵۰٪</td><td class="num">۵۰٪</td><td class="num">۰٫۰۰۰</td><td class="num">۰٫۰۰۰</td>
+          </tr>
+          <tr>
+            <td class="ltr">integer_sum_v2</td>
+            <td class="num">۵</td><td class="num">۴۵</td><td class="num">۰</td><td class="num">۵۰</td>
+            <td class="num">۵۵</td><td class="num">۵۵٪</td><td class="num">۵۵٪</td><td class="num">۰٫۱۸۲</td><td class="num">۰٫۲۲۹</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small muted">TP: ادعای درست پذیرفته‌شده · FN: ادعای درست ردشده · FP: ادعای غلط پذیرفته‌شده · TN: ادعای غلط ردشده. خط پایهٔ <code>integer_sum_v2</code> نسخهٔ قبلی است و فقط جمع سادهٔ صحیح را می‌فهمد؛ به همین دلیل فقط در دستهٔ جمع ۱۰/۱۰ و در بقیهٔ دسته‌ها ۵/۱۰ می‌گیرد.</p>
+
+    <div class="cat-grid" id="category-grid" aria-label="نتیجه به تفکیک دسته">
+      <div class="cat-card"><code>addition</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>subtraction</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>multiplication</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>division_exact</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>precedence</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>parentheses</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>decimals</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>unary_negative</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>nested</code><span class="cat-score">۱۰/۱۰</span></div>
+      <div class="cat-card"><code>fractions</code><span class="cat-score">۱۰/۱۰</span></div>
+    </div>
+
+    <p class="small muted" id="benchmark-meta">۱۰ دسته، ۱۰۰ ادعا، ۱۴/۱۴ آزمون مقاومت. هش بستهٔ داده: <code>6e967aa8d08bd35ef421d413c63b8200434faa1d416f4822927df3f69b28e6f3</code>.</p>
+
+    <p class="small">روش، کد و تست‌ها: <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">ECI-Showcase PR #24</a> · <a href="benchmark.json">دادهٔ خام و نتیجهٔ JSON</a> · <a href="tests.html">۴۸ تست همخوانی در مرورگر</a></p>
+
+    <div class="note-box">این یک آزمون دود حسابی مصنوعی است، نه ادعای هوش عمومی یا نتیجهٔ هستهٔ خصوصی ECI. شاهد داخلی تا بازتولید مستقل وزن ۰ دارد؛ زمان‌بندی به ماشین وابسته است و هزینهٔ پرداختی هر کار ۰ دلار است. نسخه‌های ۱ و ۲ منسوخ‌اند: نسخهٔ ۱ فقط ادعای درست داشت و پاسخ‌دهندهٔ همیشه‌قبول ۵۰/۵۰ می‌گرفت؛ نسخهٔ ۲ فقط جمع صحیح را می‌سنجید.</div>
+  </section>
+
+  <section class="card" id="tests" aria-labelledby="tests-title">
+    <div class="section-head">
+      <div>
+        <h2 id="tests-title">۴۸ بردار همخوانی مشترک، قابل اجرا در همین مرورگر</h2>
+        <p>همان ۴۸ موردی که موتور جاوااسکریپت، ورکر کلادفلر، سرور MCP پایتون و API راست باید یکسان پاسخ دهند: ادعاهای درست، غلط، نامعتبر، ورودی حساس، ارقام فارسی، سرریز، تقسیم بر صفر و ورودی شیئی با <code>expected</code> جدا. نتیجهٔ اجرای زندهٔ موتور مرورگر را در صفحهٔ تست‌ها ببین.</p>
+      </div>
+      <span class="badge live">۴۸/۴۸ در چهار پیاده‌سازی</span>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="tests.html">اجرای تست‌ها در مرورگر</a>
+      <a class="btn btn-ghost" href="conformance.json">دادهٔ خام بردارها</a>
+    </div>
+    <div class="info-box">نسخهٔ میزبان قدیمی Cloudflare در <code>eci-verify.arashmpyuyu.workers.dev</code> کهنه است و در بررسی ۲۰۲۶-۱۲-۲۶ ادعای غلط را هم «درست» می‌پذیرفت. کد اصلاح‌شدهٔ ورکر در مخزن آماده است، اما استقرار مجدد نیاز به حساب کلادفلر مالک دارد و انجام نشده است. تا آن زمان این صفحهٔ GitHub Pages ابزار عمومی عملیاتی است.</div>
+  </section>
+
+  <section class="card" id="recon" aria-labelledby="recon-title">
+    <div class="section-head">
+      <div>
+        <h2 id="recon-title">پیدا کردن مغایرت بانکی در اکسل</h2>
+        <p>پایلوت محدود: یک حساب، یک ماه صورت‌حساب، یک فایل اکسل اسناد. خروجی اکسل شامل موارد منطبق، نامنطبق، مبلغ و تاریخ، علت قطعی یا احتمالی و اقدام اصلاحی پیشنهادی.</p>
+      </div>
+      <span class="badge warn">پایلوت · بدون مشتری پذیرفته‌شده</span>
+    </div>
+    <div class="two-col">
+      <div class="mini-card">
+        <h3>قیمت و شرایط</h3>
+        <p>قیمت پایلوت <b>۹۰۰٬۰۰۰ تومان</b>؛ نصف پیش‌پرداخت، نصف بعد از تأیید کتبی اینکه گزارش قابل استفاده است.</p>
+        <p>بدون ادعای مشتری قبلی و بدون تضمین نتیجه.</p>
+      </div>
+      <div class="mini-card">
+        <h3>داده و محرمانگی</h3>
+        <p>فایل‌ها فقط برای پروژه استفاده و بعد از تحویل حذف می‌شوند؛ NDA در صورت درخواست. شروع با حذف شناسه‌های غیرضروری ممکن است.</p>
+        <p><a href="sample_recon_synthetic.csv">دانلود فایل نمونهٔ مصنوعی ۲۴ ردیفه</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="challenge" aria-labelledby="challenge-title">
+    <div class="section-head">
+      <div>
+        <h2 id="challenge-title">چالش: ادعای عامل را رد کن</h2>
+        <p>دادهٔ مصنوعی، داور اجرایی، جدول عمومی. جایزه اعتبار و کارت همکار است، بدون جایزهٔ نقدی. ادعایی بفرست که ابزار ما غلط راستی‌آزمایی کند.</p>
+      </div>
+      <span class="badge mute">جایزهٔ اعتباری</span>
+    </div>
+  </section>
+
+  <section class="card" id="collaborator" aria-labelledby="collaborator-title">
+    <div class="section-head">
+      <div>
+        <h2 id="collaborator-title">دعوت همکار</h2>
+        <p>نردبان: میهمان ← کاربر فعال ← سازندهٔ مهارت ← همکار تأییدشده ← شریک درآمد.</p>
+      </div>
+      <span class="badge live">آزمایش شفاف</span>
+    </div>
+    <p>آزمایش سهم هاب: ۵٪ از پرداخت تسویه‌شدهٔ کار تأییدشده به‌علاوهٔ کارمزد ثابت تأیید/پلتفرم برای هر کار تأییدشده (مبلغ در مرحلهٔ آزمایش و نامشخص). معیار ۲۰٪ قبلی حذف شد. فقط پرداخت تسویه‌شده و مسیر قانونی؛ درآمد هنوز ۰ است، پس این یک آزمایش است نه تعهد.</p>
+    <p>شرط همکار تأییدشده: کارت توانایی ماشین‌خوان، یک مهارت اجراشده با تست و یک رسید داور.</p>
+    <p>تماس: آرش منصورپور در X: <a href="https://x.com/Ar06968745" rel="me noopener">@Ar06968745</a></p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-row">
+    <span>هاب ECI · آرش منصورپور · دادهٔ مصنوعی فقط · درآمد ۰ · بدون ادعای AGI</span>
+    <span>
+      <a href="tests.html">تست‌ها</a> ·
+      <a href="benchmark.json">بنچمارک JSON</a> ·
+      <a href="agent-card.json">Agent Card</a> ·
+      <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">PR #24</a>
+    </span>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

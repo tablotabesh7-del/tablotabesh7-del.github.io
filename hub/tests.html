@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تست‌های همخوانی v3 | هاب ECI</title>
+<meta name="description" content="اجرای زندهٔ ۴۸ بردار همخوانی eci-exact-arithmetic-v3 در مرورگر: حکم، مقدارهای کسری، دلیل خطا و رسید SHA-256.">
+<meta name="theme-color" content="#070b18">
+<link rel="canonical" href="https://tablotabesh7-del.github.io/hub/tests.html">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="هاب ECI">
+      <span class="brand-mark">ECI</span>
+      <span>هاب ECI</span>
+    </a>
+    <nav class="nav-links" aria-label="پیمایش">
+      <a href="./#verify">راستی‌آزمایی</a>
+      <a href="./#benchmark">بنچمارک</a>
+      <a href="./#recon">مغایرت بانکی</a>
+      <a href="./#challenge">چالش</a>
+      <a href="./#collaborator">همکاری</a>
+      <a class="nav-cta" href="./">بازگشت به ابزار</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:8px">
+    <p class="eyebrow">ECI · همخوانی چندزبانه · eci-exact-arithmetic-v3</p>
+    <h1 style="margin-bottom:10px">۴۸ بردار همخوانی، <span>اجرای زنده در مرورگر</span></h1>
+    <p class="lead">این صفحه همان فایل <code>conformance.json</code> را می‌خواند و هر ۴۸ بردار را با موتور <code>eci-verifier.js</code> در مرورگر تو اجرا می‌کند: حکم، مقادیر کسری دقیق، اختلاف، دلیل خطا، هش ادعا و رسید SHA-256 باید دقیقاً با خروجی مرجع برابر باشند.</p>
+    <div class="chips">
+      <span class="chip live"><strong>بدون سرور:</strong> همه‌چیز محلی</span>
+      <span class="chip"><strong>۴ پیاده‌سازی:</strong> JS، ورکر، پایتون، Rust</span>
+      <span class="chip"><strong>دادهٔ مصنوعی</strong> فقط</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="suite-title">
+    <div class="section-head">
+      <div>
+        <h2 id="suite-title">نتیجهٔ اجرای زنده</h2>
+        <p>هر ردیف یک بردار ثابت است. اگر حتی یک فیلد یا یک نویسه از رسید فرق کند، آن ردیف ناموفق شمرده می‌شود.</p>
+      </div>
+      <span class="badge live" id="engine-badge">در حال بارگذاری</span>
+    </div>
+
+    <div class="stats-grid" id="test-stats">
+      <div class="stat"><span>کل بردارها</span><b>۴۸</b></div>
+      <div class="stat"><span>قبول</span><b id="stat-pass">…</b></div>
+      <div class="stat"><span>ناموفق</span><b id="stat-fail">…</b></div>
+      <div class="stat"><span>موتور</span><b id="stat-engine">…</b></div>
+    </div>
+    <p class="small muted" id="suite-status" role="status" aria-live="polite">در حال خواندن بردارها و اجرای تست‌ها…</p>
+
+    <div class="tests-toolbar">
+      <button class="btn btn-primary" id="rerun" type="button">اجرای دوبارهٔ تست‌ها</button>
+      <a class="btn btn-ghost" href="conformance.json">دانلود conformance.json</a>
+      <a class="btn btn-ghost" href="./">رفتن به ابزار راستی‌آزمایی</a>
+    </div>
+
+    <div class="filters">
+      <div>
+        <label class="field-label" for="search">جستجو</label>
+        <input type="search" id="search" placeholder="شناسه، ورودی، دلیل یا بخشی از رسید…" autocomplete="off" spellcheck="false">
+      </div>
+      <div>
+        <label class="field-label" for="verdict-filter">حکم مورد انتظار</label>
+        <select id="verdict-filter">
+          <option value="">همه</option>
+          <option value="verified_true">verified_true</option>
+          <option value="verified_false">verified_false</option>
+          <option value="invalid_claim">invalid_claim</option>
+          <option value="sensitive_refused">sensitive_refused</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap table-scroll" role="region" aria-label="جدول بردارهای همخوانی" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>وضعیت</th>
+            <th class="ltr">شناسه</th>
+            <th class="ltr">ورودی</th>
+            <th>حکم مورد انتظار</th>
+            <th>دلیل</th>
+            <th class="ltr">رسید مورد انتظار</th>
+          </tr>
+        </thead>
+        <tbody id="test-rows">
+          <tr><td colspan="6" class="muted">در حال اجرا…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted" id="filter-count" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="about-title">
+    <div class="section-head">
+      <div>
+        <h2 id="about-title">این تست‌ها چه چیزی را تضمین می‌کنند؟</h2>
+        <p>همخوانی منطق موتور v3 بین پیاده‌سازی‌ها؛ نه درستی یک ادعای واقعی دربارهٔ جهان.</p>
+      </div>
+      <span class="badge ok">شفاف و بازتولیدپذیر</span>
+    </div>
+    <div class="steps">
+      <div class="step"><b>۱. موتور مرورگر</b><span><code>eci-verifier.js</code> با کسرهای دقیق BigInt کار می‌کند و در همین صفحه اجرا می‌شود؛ هیچ درخواستی به سرور نمی‌فرستد.</span></div>
+      <div class="step"><b>۲. بردارهای مشترک</b><span><code>conformance.json</code> شامل ادعاهای درست، غلط، نامعتبر، حساس، ارقام فارسی، سرریز، تقسیم بر صفر و ورودی شیئی است.</span></div>
+      <div class="step"><b>۳. مقایسهٔ کامل</b><span>هر فیلد خروجی شامل <code>verdict</code>، مقادیر، <code>difference</code>، <code>reason</code>، <code>claim_hash</code> و <code>receipt</code> با خروجی مورد انتظار مقایسه می‌شود.</span></div>
+    </div>
+    <div class="info-box">همین ۴۸ بردار در تست‌های Node برای موتور JS و ورکر کلادفلر، تست‌های پایتون برای سرور MCP و تست‌های Rust برای API نیز اجرا شده‌اند و هر چهار پیاده‌سازی ۴۸/۴۸ قبول شده‌اند. ورودی‌های حساس این فایل دادهٔ آزمایشی مصنوعی‌اند و در ابزار اصلی هرگز ذخیره یا بازتاب داده نمی‌شوند.</div>
+    <details>
+      <summary>فرمول رسید و محدودیت‌ها</summary>
+      <ul>
+        <li>پاسخ‌های پارس‌شده: <code>eci-exact-arithmetic-v3|parsed|{canonical}|{verdict}|{left}|{right}</code></li>
+        <li>ورودی نامعتبر: <code>eci-exact-arithmetic-v3|invalid|{normalized_raw}|{reason}</code></li>
+        <li>ورودی حساس: <code>eci-exact-arithmetic-v3|sensitive|{reason}</code></li>
+        <li>همهٔ هش‌ها SHA-256 هگز کوچک روی UTF-8 هستند. ادعای درست و غلط هر دو رسید دارند؛ ورودی حساس <code>claim_hash: null</code> و بدون بازتاب متن دارد.</li>
+        <li>موتور فقط حساب دقیق (+ - * / پرانتز علامت یکانی اعشار) را می‌سنجد؛ تابع، درصد، متغیر و واحد پول پشتیبانی نمی‌شود و ادعای هوش عمومی نیست.</li>
+      </ul>
+    </details>
+    <p class="small">منبع و توضیح روش: <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">ECI-Showcase PR #24</a> · <a href="benchmark.json">بنچمارک v3</a> · <a href="./">ابزار راستی‌آزمایی</a></p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-row">
+    <span>هاب ECI · آرش منصورپور · دادهٔ مصنوعی فقط · درآمد ۰ · بدون ادعای AGI</span>
+    <span><a href="./">ابزار</a> · <a href="benchmark.json">بنچمارک JSON</a> · <a href="agent-card.json">Agent Card</a></span>
+  </div>
+</footer>
+
+<script type="module" src="tests.js"></script>
+</body>
+</html>
