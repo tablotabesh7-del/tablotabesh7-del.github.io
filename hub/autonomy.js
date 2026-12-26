@@ -332,7 +332,7 @@ function renderStepResult(tool, result) {
   }
 
   if (tool === "verify_claim") {
-    const out = result.result || {};
+    const out = result?.result || result || {};
     const verdict = out.verdict || "";
     const badgeClass = verdict === "verified_true"
       ? "ok"
