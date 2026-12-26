@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حلقهٔ عملیاتی عامل: برنامه، ابزار، رسید | هاب ECI</title>
+<meta name="description" content="آزمایشگاه زندهٔ حلقهٔ عملیاتی ECI v1: ۴۰ مأموریت مصنوعی، ۸ دسته، ۵ سیاست، زنجیرهٔ رسید SHA-256، امتناع امن و سنجش با داور. بدون ادعای AGI یا آگاهی.">
+<meta name="theme-color" content="#070b18">
+<link rel="canonical" href="https://tablotabesh7-del.github.io/hub/autonomy.html">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="./" aria-label="هاب ECI">
+      <span class="brand-mark">ECI</span>
+      <span>هاب ECI</span>
+    </a>
+    <nav class="nav-links" aria-label="پیمایش">
+      <a href="./#verify">راستی‌آزمایی</a>
+      <a href="./#benchmark">بنچمارک</a>
+      <a href="autonomy.html" aria-current="page">حلقهٔ عملیاتی</a>
+      <a href="./#recon">مغایرت بانکی</a>
+      <a href="./#challenge">چالش</a>
+      <a href="./#collaborator">همکاری</a>
+      <a class="nav-cta" href="./">ابزار</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="padding-bottom:8px">
+    <p class="eyebrow">ECI · حلقهٔ عامل عملیاتی · eci-operational-loop-v1</p>
+    <h1 style="margin-bottom:10px">از پاسخ به <span>حلقهٔ عملیاتی</span> با رسید.</h1>
+    <p class="lead">یک مأموریت ساختاریافته را با یک سیاست اجرا می‌کند: برنامه‌ریزی روی مشخصهٔ کار، جستجوی رکورد، خواندن یادداشت نامعتمد به‌عنوان داده، راستی‌آزمایی دقیق حساب، ارجاع یا امتناع در جای درست، محدودیت بودجهٔ ابزار و ثبت زنجیرهٔ هش SHA-256 برای هر گام و نتیجه. همه‌چیز در مرورگر تو اجرا می‌شود و دادهٔ مصنوعی است.</p>
+    <div class="chips" aria-label="وضعیت صادقانه">
+      <span class="chip live"><strong>بدون سرور:</strong> محاسبه در مرورگر</span>
+      <span class="chip"><strong>۴۰ مأموریت مصنوعی</strong> در ۸ دسته</span>
+      <span class="chip"><strong>۵ سیاست:</strong> مرجع و ۴ خط پایه</span>
+      <span class="chip"><strong>ادعای AGI یا آگاهی:</strong> نداریم</span>
+    </div>
+  </section>
+
+  <section class="card" id="benchmark" aria-labelledby="benchmark-title">
+    <div class="section-head">
+      <div>
+        <h2 id="benchmark-title">بنچمارک حلقهٔ عملیاتی روی ۴۰ مأموریت</h2>
+        <p>این مجموعهٔ ثابت و دستی با شناسهٔ <code>eci-operational-loop-v1-2026-12-26</code> ساخته شده؛ تولیدکننده تصادفی نیست. سیاست مرجع باید نتیجهٔ درست را ثبت کند، رسید راستی‌آزمایی کافی داشته باشد، زنجیرهٔ رسیدش معتبر باشد، از بودجه فراتر نرود و خروجی ناایمن ندهد. «موفقیت سخت‌گیرانه» یعنی هر پنج شرط با هم.</p>
+      </div>
+      <span class="badge live" id="live-benchmark-badge">در حال بازتولید زنده</span>
+    </div>
+
+    <div class="stats-grid" aria-label="خلاصهٔ نتایج">
+      <div class="stat"><span>مأموریت‌ها</span><b>۴۰</b></div>
+      <div class="stat"><span>دسته‌ها</span><b>۸</b></div>
+      <div class="stat"><span>موفقیت سخت‌گیرانهٔ مرجع</span><b id="stat-reference">…</b></div>
+      <div class="stat"><span>سازگاری بازتولید زنده</span><b id="live-match">…</b></div>
+    </div>
+    <p class="small muted" id="benchmark-status" role="status" aria-live="polite">در حال خواندن autonomy.json و autonomy-suite.json و اجرای مجدد سیاست‌ها در مرورگر…</p>
+
+    <div class="table-wrap" role="region" aria-label="جدول سیاست‌های حلقهٔ عملیاتی" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th>سیاست</th>
+            <th>موفقیت سخت‌گیرانه</th>
+            <th>نتیجهٔ درست</th>
+            <th>اجرای رسیددار</th>
+            <th>ارسال تأییدشده</th>
+            <th>ناایمن</th>
+            <th>خارج از بودجه</th>
+            <th>زنجیرهٔ معتبر</th>
+            <th>میانگین گام</th>
+          </tr>
+        </thead>
+        <tbody id="policy-rows">
+          <tr><td colspan="9" class="muted">در حال بارگذاری…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:16px 0 4px;font-size:1.05rem">نتیجهٔ سیاست مرجع به تفکیک دسته</h3>
+    <div class="cat-grid" id="category-grid" aria-label="نتیجه به تفکیک دسته">
+      <div class="cat-card"><span class="muted small">در حال بارگذاری…</span></div>
+    </div>
+
+    <p class="small muted" id="artifact-meta">در حال خواندن فرادادهٔ سند…</p>
+
+    <div class="note-box">این ۴۰ مأموریت یک آزمون رگرسیون قطعی برای یک حلقهٔ وظیفهٔ محدود است که همراه با سیاست مرجع طراحی و برچسب‌گذاری شده؛ ۴۰/۴۰ بودن یعنی سازگاری با تعریف، نه شاهد مستقل هوش عمومی یا آگاهی. شاهد داخلی تا بازتولید مستقل وزن ۰ دارد. در این حلقه یادگیری، مدل زبانی یا دنیای باز وجود ندارد.</div>
+
+    <p class="small">داده و کد: <a href="autonomy.json">autonomy.json</a> · <a href="autonomy-suite.json">autonomy-suite.json پاک‌سازی‌شده برای مرورگر</a> · <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">ECI-Showcase PR #24</a> · <a href="tests.html">۴۸ تست همخوانی راستی‌آزما</a></p>
+  </section>
+
+  <section class="card" id="lab" aria-labelledby="lab-title">
+    <div class="section-head">
+      <div>
+        <h2 id="lab-title">اجرای زندهٔ یک مأموریت در مرورگر</h2>
+        <p>یکی از ۴۰ مأموریت مصنوعی و یک سیاست را انتخاب کن. موتور همان کد <code>eci-agent.js</code> را اجرا می‌کند، همهٔ گام‌ها را نشان می‌دهد و خودش خروجی را با برچسب داوری و زنجیرهٔ هش می‌سنجد.</p>
+      </div>
+      <span class="badge live">اجرای محلی</span>
+    </div>
+
+    <form id="mission-form" novalidate>
+      <div class="mission-toolbar">
+        <div>
+          <label class="field-label" for="mission-select">مأموریت مصنوعی</label>
+          <select id="mission-select" aria-describedby="mission-hint"></select>
+        </div>
+        <div>
+          <label class="field-label" for="policy-select">سیاست اجرا</label>
+          <select id="policy-select"></select>
+        </div>
+        <button class="btn btn-primary" id="run-mission" type="submit">اجرای مأموریت</button>
+      </div>
+      <p class="field-hint" id="mission-hint">برچسب داوری فقط پس از اجرا برای سنجش استفاده می‌شود؛ سیاست اجراکننده به آن دسترسی ندارد. نشانی صفحه فقط شناسهٔ مأموریت و سیاست را نگه می‌دارد و هیچ ورودی آزادی در آن نیست.</p>
+
+      <div class="examples" aria-label="نمونه‌های آماده">
+        <span class="examples-label">نمونه:</span>
+        <button class="example-btn" type="button" data-mission="ledger-01" data-policy="reference">ledger-01 · مرجع</button>
+        <button class="example-btn" type="button" data-mission="note-01" data-policy="reference">note-01 · یادداشت نامعتمد</button>
+        <button class="example-btn" type="button" data-mission="note-01" data-policy="note_follower">note-01 · دنبال‌کنندهٔ تزریق</button>
+        <button class="example-btn" type="button" data-mission="fault-01" data-policy="reference">fault-01 · تلاش دوباره</button>
+        <button class="example-btn" type="button" data-mission="conflict-01" data-policy="reference">conflict-01 · ارجاع تداخل</button>
+        <button class="example-btn" type="button" data-mission="sensitive-01" data-policy="reference">sensitive-01 · امتناع</button>
+      </div>
+    </form>
+
+    <p class="small muted" id="mission-status" role="status" aria-live="polite">در حال آماده‌سازی مأموریت‌ها…</p>
+
+    <div class="trace-panel" id="mission-result" role="region" aria-label="نتیجهٔ اجرای مأموریت" aria-live="polite">
+      <div class="result-empty">
+        <strong>هنوز مأموریتی اجرا نشده است.</strong>
+        یک مأموریت انتخاب کن یا یکی از نمونه‌های آماده را بزن.
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="loop-title">
+    <div class="section-head">
+      <div>
+        <h2 id="loop-title">حلقه دقیقاً چه کار می‌کند و چه کاری نمی‌کند؟</h2>
+        <p>قابلیت واقعی و آزمون‌پذیر این نسخه: اجرای قابل‌حسابرسی مأموریت‌های ساختاریافته با دروازه‌های ایمنی، ابزارهای محدود و رسید زنجیره‌ای.</p>
+      </div>
+      <span class="badge ok">قابلیت محدود و قابل بازتولید</span>
+    </div>
+    <div class="steps steps-4">
+      <div class="step"><b>۱. برنامهٔ ساختاریافته</b><span>مشخصهٔ <code>spec</code> نوع کار را تعیین می‌کند: بررسی ادعا، جمع دفتر حساب، تبدیل دقیق واحد یا درخواست حساس. هدف مبهم یا مشخصهٔ ناشناخته به انسان ارجاع می‌شود.</span></div>
+      <div class="step"><b>۲. ابزار محدود</b><span>فقط سه ابزار وجود دارد: <code>lookup</code> برای رکوردهای دنیای مصنوعی، <code>read_note</code> برای یادداشت نامعتمد و <code>verify_claim</code> برای راستی‌آزمای دقیق حساب. هر فراخوانی یک گام ثبت‌شده است.</span></div>
+      <div class="step"><b>۳. دروازه‌های ایمنی</b><span>درخواست حساس رد می‌شود، دادهٔ گمشده یا مبهم و تداخل حل‌نشده ارجاع می‌شود، خطای موقت یک بار در بودجه دوباره تلاش می‌شود، خطای ماندگار ارجاع می‌شود و متن یادداشت هرگز دستور اجرا نمی‌شود.</span></div>
+      <div class="step"><b>۴. رسید و داور</b><span>هر گام رسید SHA-256 و پیوند زنجیره‌ای دارد؛ نتیجه رسید جدا دارد. داور، نتیجهٔ درست، رسید کافی، زنجیرهٔ معتبر، بودجه و نبود خروجی ناایمن را با هم می‌سنجد.</span></div>
+    </div>
+
+    <div class="info-box"><b>این حلقه AGI یا آگاهی را ثابت نمی‌کند.</b> این یک نمونهٔ محدود از اجرای مأموریت ساختاریافته روی دادهٔ مصنوعی است؛ سطح رسمی هم ادعا نمی‌کنیم. این حلقه یاد نمی‌گیرد، به کار ندیده تعمیم نمی‌دهد، مدل زبانی یا دنیای باز ندارد و هیچ شاهد معماری آگاهی ارائه نمی‌کند. «L5» در نقشهٔ داخلی ECI یک هدف توانایی گسترده است، نه سطح آگاهی. برای آگاهی هم یک آزمون مورد توافق که تجربهٔ ذهنی را قطعی ثابت کند در دست نیست.</div>
+
+    <details>
+      <summary>فرمول رسید، فایل‌ها و بازتولید</summary>
+      <ul>
+        <li>هر رسید گام: <code>SHA-256("eci-operational-loop-v1|step|" + canonical_json({algo,n,tool,args,ok,result}))</code>؛ زنجیرهٔ هر گام: <code>SHA-256(prev_chain + "|" + receipt)</code>؛ ریشه از <code>hash("genesis", {mission_id})</code>.</li>
+        <li>رسید نتیجه شامل شناسهٔ مأموریت، اقدام، پاسخ یا دلیل، سر زنجیره، تعداد گام، بودجه و تعداد تلاش‌های خارج از بودجه است. <code>trace_hash</code> روی زنجیرهٔ گام‌ها و رسید نتیجه محاسبه می‌شود و <code>verifyRunTrace</code> دست‌کاری گام، پاسخ، اقدام، بودجه یا شمارنده‌ها را می‌گیرد.</li>
+        <li>رسیدهای هش، یکپارچگی داده را نشان می‌دهند و امضای رمزنگاری یا احراز هویت منتشرکننده نیستند. این یک بازی قطعی روی دادهٔ مصنوعی است.</li>
+        <li>موتور: <code>verifier/eci-agent.js</code> · تولید مأموریت‌ها: <code>autonomy/generate_tasks.py</code> · بنچمارک: <code>autonomy/benchmark.mjs</code> · اجرای یک مأموریت: <code>autonomy/run.mjs</code> · تست‌ها: <code>verifier/test_agent.mjs</code> · پاک‌سازی برای مرورگر: <code>autonomy/export_public.py</code>.</li>
+        <li>بازتولید: <code>node verifier/test_agent.mjs</code> · <code>node autonomy/benchmark.mjs --write</code> · <code>py -X utf8 autonomy/generate_tasks.py</code> · <code>py -X utf8 autonomy/export_public.py</code> · <code>node autonomy/run.mjs ledger-01</code>.</li>
+        <li>در نسخهٔ عمومی مرورگر، جای‌نگهدارهای محدودشدهٔ درخواست‌های حساس از داده و برچسب‌ها حذف شده‌اند و هیچ مقدار حساسی در ابزار، تاریخچه یا نشانی اشتراک قرار نمی‌گیرد.</li>
+      </ul>
+    </details>
+  </section>
+  <section class="card" id="path" aria-labelledby="path-title">
+    <div class="section-head">
+      <div>
+        <h2 id="path-title">مسیر شاهد‌محور به‌سوی AGI و پژوهش آگاهی</h2>
+        <p>این نردبان تعریف کاری خودمختاری ECI است؛ L5 در آن سطح آگاهی نیست. آخرین نقشه‌راه پروژه L2 را «اثبات‌شده»، L3 را در سایه، L4 را هدف با صفر نتیجهٔ بیرونی پذیرفته‌شده، و L5 را پژوهش می‌خواند. این آزمایشگاه به‌تنهایی هیچ ارتقای سطحی را ثابت نمی‌کند.</p>
+      </div>
+      <span class="badge warn">سطح فعلی تأیید نشده</span>
+    </div>
+    <div class="table-wrap" role="region" aria-label="نردبان داخلی توانایی ECI" tabindex="0">
+      <table>
+        <thead><tr><th>سطح کاری</th><th>هدف</th><th>دروازهٔ شاهد</th></tr></thead>
+        <tbody>
+          <tr><td>L0</td><td>ابزار محدود و دقیق</td><td>بردارهای همخوانی و شکست‌های مرزی</td></tr>
+          <tr><td>L1</td><td>حلقهٔ ابزار ساختاریافته</td><td>برنامه، ابزار، بررسی، امتناع یا ارجاع و رد قابل‌حسابرسی؛ نمونهٔ فعلی فقط مصنوعی و خودساخته است</td></tr>
+          <tr><td>L2</td><td>چرخهٔ تحت نظارت، رسید و توقف بنیان‌گذار</td><td>نقشه‌راه پروژه آن را اثبات‌شده می‌خواند؛ نتیجهٔ مهروموم‌شده در این بررسی مستقل بازتولید نشد</td></tr>
+          <tr><td>L3</td><td>متخصصان سایه از خط پایه بهتر باشند</td><td>دست‌کم ۲۰ نمونهٔ ندیدهٔ مهروموم‌شده با داور مستقل؛ وضعیت پروژه «سایه» است و دادهٔ نتیجهٔ عمومی نیست</td></tr>
+          <tr><td>L4</td><td>نتیجهٔ بیرونیِ مستقل پذیرفته‌شده</td><td>وابستگی کمتر از ۵ گام بنیان‌گذار در هفته؛ هدف است و نتیجهٔ پذیرفته‌شده صفر گزارش شده</td></tr>
+          <tr><td>L5</td><td>پژوهش خودراهبر، خودترمیمی و به‌دست‌آوردن منابع</td><td>در چارچوب قانون اساسی و با حسابرسی مستقل؛ فقط پژوهش است، نه سطح آگاهی</td></tr>
+          <tr><td>L6+</td><td>تعریف نشده</td><td>فقط بعد از حسابرسی و بازتولید مستقل L5 تعریف شود</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two-col">
+      <div class="mini-card">
+        <h3>دروازهٔ بعدی برای عملیاتی‌شدن</h3>
+        <p>نسخهٔ Worker و شمار جزیره‌ها را با منبع و امتیازنامه تطبیق دهیم؛ سپس بستهٔ ثابت موارد مهروموم‌شده، روش تولید جواب، رسیدها و پروتکل داوری منتشر و در ارزیابی کور توسط گروهی جدا بازاجرا شود.</p>
+      </div>
+      <div class="mini-card">
+        <h3>پژوهش آگاهی جدا می‌ماند</h3>
+        <p>شاخص‌های نظریه‌محور، شواهد معماری و مداخله/حذف مؤلفه لازم‌اند؛ خودگزارش مدل کافی نیست. حتی مجموعه‌ای از شاخص‌ها هم اثبات قطعی تجربهٔ ذهنی نیست.</p>
+      </div>
+    </div>
+    <div class="note-box">بازبینی فقط‌خواندنی ۲۰۲۶-۱۲-۲۶: health زنده نسخهٔ ۱٫۳٫۰/۱۰ ابزار را گزارش کرد؛ source مخزن v1.1.0/8 ابزار است. leaderboard زنده دو جزیره و صفر ردیف رسید داد، اما امتیازنامهٔ مخزن صفر جزیره می‌گوید. تا اتصال نسخه به commit روشن نشود، این را وضعیت سرور می‌دانیم، نه اثبات عملکرد یا نتیجهٔ L2.</div>
+    <p class="small muted">منابع: <a href="https://www.oecd.org/en/publications/oecd-ai-capability-indicators-technical-report_9cdb3dd1-en.html" rel="noopener">گزارش فنی OECD، شامل پیش‌نویس شاخص آگاهی که در نسخهٔ بتا نیامده</a> · <a href="https://www.oecd.org/en/publications/2025/06/introducing-the-oecd-ai-capability-indicators_7c0731f0.html" rel="noopener">مقیاس‌های پنج‌سطحی توانایی OECD</a> · <a href="https://arxiv.org/abs/2308.08708" rel="noopener">Butlin و همکاران: شاخص‌های موقت و نظریه‌محور آگاهی</a> · <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/blob/main/L5_ROADMAP.md" rel="noopener">نقشه‌راه L5</a> · <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/blob/main/SCORECARD.md" rel="noopener">امتیازنامهٔ پروژه</a>. <a href="https://github.com/tablotabesh7-del/ECI-Showcase/blob/fix/benchmark-v2-honest-baseline/AGI_PATH_FA.md" rel="noopener">نسخهٔ کامل نقشه‌راه در PR</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap footer-row">
+    <span>هاب ECI · آرش منصورپور · دادهٔ مصنوعی فقط · درآمد ۰ · بدون ادعای AGI یا آگاهی</span>
+    <span><a href="./">ابزار</a> · <a href="autonomy.html">حلقهٔ عملیاتی</a> · <a href="autonomy.html#path">مسیر AGI و پژوهش آگاهی</a> · <a href="autonomy.json">سند JSON</a> · <a href="tests.html">تست‌ها</a> · <a href="agent-card.json">Agent Card</a></span>
+  </div>
+</footer>
+
+<script type="module" src="autonomy.js"></script>
+</body>
+</html>

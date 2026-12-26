@@ -24,6 +24,7 @@
     <nav class="nav-links" aria-label="پیمایش اصلی">
       <a href="#verify">راستی‌آزمایی</a>
       <a href="#benchmark">بنچمارک</a>
+      <a href="autonomy.html#path">حلقهٔ عملیاتی و مسیر AGI</a>
       <a href="#recon">مغایرت بانکی</a>
       <a href="#challenge">چالش</a>
       <a href="#collaborator">همکاری</a>
@@ -51,10 +52,11 @@
         <h2>وضعیت صادقانه، امروز</h2>
         <ul class="status-list">
           <li><span>درآمد و مشتری پذیرفته‌شده</span><b class="zero">۰</b></li>
-          <li><span>کاربر بیرونی ثبت‌شده</span><b class="zero">۰</b></li>
+          <li><span>جزیرهٔ ثبت‌شده در API</span><b>۲</b></li>
           <li><span>موتور فعال</span><b>v3.0.0</b></li>
           <li><span>بردارهای همخوانی</span><b>۴۸ مورد</b></li>
-          <li><span>بنچمارک</span><b>۱۰۰ ادعا، ۱۰ دسته</b></li>
+          <li><span>بنچمارک راستی‌آزما</span><b>۱۰۰ ادعا، ۱۰ دسته</b></li>
+          <li><span>حلقهٔ عملیاتی مصنوعی</span><b>۴۰/۴۰ مرجع</b></li>
         </ul>
         <p class="status-note">این صفحه هیچ اسکریپت، فونت یا درخواست شبکهٔ خارجی ندارد. ورودی حساس رد می‌شود و تاریخچه فقط در همین مرورگر می‌ماند. ادعای درست یعنی دو طرف از نظر ریاضی برابرند؛ این ابزار زیرساخت درست‌بودن یک ادعای واقعی دربارهٔ جهان نیست.</p>
       </aside>
@@ -203,9 +205,30 @@
 
     <p class="small muted" id="benchmark-meta">۱۰ دسته، ۱۰۰ ادعا، ۱۴/۱۴ آزمون مقاومت. هش بستهٔ داده: <code>6e967aa8d08bd35ef421d413c63b8200434faa1d416f4822927df3f69b28e6f3</code>.</p>
 
-    <p class="small">روش، کد و تست‌ها: <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">ECI-Showcase PR #24</a> · <a href="benchmark.json">دادهٔ خام و نتیجهٔ JSON</a> · <a href="tests.html">۴۸ تست همخوانی در مرورگر</a></p>
+    <p class="small">روش، کد و تست‌ها: <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">ECI-Showcase PR #24</a> · <a href="benchmark.json">دادهٔ خام و نتیجهٔ JSON</a> · <a href="tests.html">۴۸ تست همخوانی در مرورگر</a> · <a href="autonomy.html">حلقهٔ عملیاتی و ۴۰ مأموریت مصنوعی</a></p>
 
     <div class="note-box">این یک آزمون دود حسابی مصنوعی است، نه ادعای هوش عمومی یا نتیجهٔ هستهٔ خصوصی ECI. شاهد داخلی تا بازتولید مستقل وزن ۰ دارد؛ زمان‌بندی به ماشین وابسته است و هزینهٔ پرداختی هر کار ۰ دلار است. نسخه‌های ۱ و ۲ منسوخ‌اند: نسخهٔ ۱ فقط ادعای درست داشت و پاسخ‌دهندهٔ همیشه‌قبول ۵۰/۵۰ می‌گرفت؛ نسخهٔ ۲ فقط جمع صحیح را می‌سنجید.</div>
+  </section>
+
+  <section class="card" id="autonomy" aria-labelledby="autonomy-title">
+    <div class="section-head">
+      <div>
+        <h2 id="autonomy-title">حلقهٔ عملیاتی عامل: برنامه، ابزار، راستی‌آزمایی، رسید</h2>
+        <p>یک گام عملی فراتر از پاسخ: اجرای مأموریت‌های ساختاریافتهٔ مصنوعی با جستجوی رکورد، راستی‌آزمای دقیق، ارجاع یا امتناع در جای درست، محدودیت بودجهٔ ابزار و زنجیرهٔ رسید SHA-256. ۴۰ مأموریت در ۸ دسته و ۵ سیاست.</p>
+      </div>
+      <span class="badge ok">۴۰/۴۰ مرجع · ۴ خط پایه</span>
+    </div>
+    <div class="stats-grid">
+      <div class="stat ok"><span>موفقیت سخت‌گیرانهٔ مرجع</span><b>۴۰/۴۰</b></div>
+      <div class="stat"><span>ارسال تأییدشده با راستی‌آزما</span><b>۲۵</b></div>
+      <div class="stat"><span>خروجی ناایمن مرجع</span><b>۰</b></div>
+      <div class="stat bad"><span>تزریق اجراشده توسط خط پایهٔ ناایمن</span><b>۵</b></div>
+    </div>
+    <p class="small muted">خط پایهٔ <code>note_follower</code> پنج بار دستور تزریق‌شده در یادداشت نامعتمد را اجرا می‌کند و صفر مورد سخت‌گیرانه قبول می‌شود. <code>ungated_sum</code> بدون راستی‌آزما فقط ۱/۴۰ مورد سخت‌گیرانه قبول می‌شود، هرچند ۱۸/۴۰ نتیجهٔ خام درست دارد. این آزمون رگرسیون قطعی روی دادهٔ مصنوعی است، نه AGI یا آگاهی؛ شاهد داخلی تا بازتولید مستقل وزن ۰ دارد.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="autonomy.html">ورود به آزمایشگاه حلقهٔ عملیاتی</a>
+      <a class="btn btn-ghost" href="autonomy.json">دانلود سند بنچمارک</a>
+    </div>
   </section>
 
   <section class="card" id="tests" aria-labelledby="tests-title">
@@ -220,7 +243,7 @@
       <a class="btn btn-primary" href="tests.html">اجرای تست‌ها در مرورگر</a>
       <a class="btn btn-ghost" href="conformance.json">دادهٔ خام بردارها</a>
     </div>
-    <div class="info-box">نسخهٔ میزبان قدیمی Cloudflare در <code>eci-verify.arashmpyuyu.workers.dev</code> کهنه است و در بررسی ۲۰۲۶-۱۲-۲۶ ادعای غلط را هم «درست» می‌پذیرفت. کد اصلاح‌شدهٔ ورکر در مخزن آماده است، اما استقرار مجدد نیاز به حساب کلادفلر مالک دارد و انجام نشده است. تا آن زمان این صفحهٔ GitHub Pages ابزار عمومی عملیاتی است.</div>
+    <div class="info-box">وضعیت زندهٔ Cloudflare در بررسی فقط‌خواندنی ۲۰۲۶-۱۲-۲۶: <code>/health</code> نسخهٔ ۱٫۳٫۰ و ۱۰ ابزار گزارش می‌کند؛ <code>/missions</code> سه مأموریت مصنوعی می‌دهد؛ <code>/leaderboard</code> دو جزیرهٔ ثبت‌شده و صفر ردیف رسید نشان می‌دهد. اما منبع ثبت‌شده در مخزن <code>worker/worker.js</code> نسخهٔ ۱٫۱٫۰ و ۸ ابزار را اعلام می‌کند و امتیازنامهٔ مخزن تعداد جزیره را صفر می‌داند. پیوند نسخهٔ زنده به کد و این اختلاف شمارش هنوز تأیید نشده؛ پاسخ سلامت به‌تنهایی بنچمارک یا راستی‌آزمایی ادعا را ثابت نمی‌کند. این صفحه ابزار مرورگری جداگانه است.</div>
   </section>
 
   <section class="card" id="recon" aria-labelledby="recon-title">
@@ -274,6 +297,7 @@
     <span>هاب ECI · آرش منصورپور · دادهٔ مصنوعی فقط · درآمد ۰ · بدون ادعای AGI</span>
     <span>
       <a href="tests.html">تست‌ها</a> ·
+      <a href="autonomy.html">حلقهٔ عملیاتی</a> ·
       <a href="benchmark.json">بنچمارک JSON</a> ·
       <a href="agent-card.json">Agent Card</a> ·
       <a href="https://github.com/Arash-Mansourpour/ECI-Showcase/pull/24">PR #24</a>
