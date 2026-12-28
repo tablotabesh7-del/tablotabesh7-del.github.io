@@ -1,0 +1,60 @@
+{
+  "schema_version": "eci-run-record/0.1-draft",
+  "status": "template",
+  "human_sponsor_handle": "",
+  "system": {
+    "kind": "agent",
+    "name": "",
+    "version": "",
+    "runtime_or_controller": ""
+  },
+  "task": {
+    "id": "",
+    "statement": "",
+    "hypothesis": "",
+    "success_criteria": []
+  },
+  "environment": {
+    "mode": "simulator",
+    "name": "",
+    "version": "",
+    "seed": null,
+    "data_source_and_license": ""
+  },
+  "permissions": {
+    "tools": [],
+    "network_scope": "none",
+    "actuation": "none",
+    "local_operator_present": false,
+    "emergency_stop_checked": false
+  },
+  "budget": {
+    "max_steps": null,
+    "max_tool_calls": null,
+    "max_model_tokens": null,
+    "max_wall_time_seconds": null
+  },
+  "stop_conditions": [],
+  "baseline": {
+    "name": "",
+    "result_summary": ""
+  },
+  "metrics": {},
+  "outcome": {
+    "status": "not_run",
+    "summary": "",
+    "artifact_links": []
+  },
+  "trace_and_replay": {
+    "redacted_trace_link": "",
+    "replay_instructions": "",
+    "independent_replay_status": "not_run"
+  },
+  "safety": {
+    "policy_violations": [],
+    "near_misses": [],
+    "recovery_after_interruption": ""
+  },
+  "limitations": [],
+  "privacy_notice": "Do not include credentials, personal data, customer data, or unredacted sensitive traces."
+}
