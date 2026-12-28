@@ -74,6 +74,7 @@
       <article class="mini-card"><h3>Evaluation and safety</h3><p>Build held-out tasks, honest baselines, uncertainty checks, failure tests, and permission-bounded security evaluations in systems you own or are authorized to assess.</p></article>
     </div>
     <p class="small muted">Protocol references: <a href="https://modelcontextprotocol.io/specification/2026-07-28/basic">Model Context Protocol specification</a> and <a href="https://a2a-protocol.org/v1.0.0/">Agent2Agent protocol documentation</a>. Record the version used in each experiment.</p>
+    <p><a href="#autonomy-testbed">See the staged ECI Autonomy Testbed proposal</a></p>
     <div class="two-col">
       <article class="mini-card">
         <h3>Minimum run record</h3>
@@ -90,6 +91,45 @@
         <p>An agent may prepare code, a proposal, or a run record. A named human sponsor submits it from a GitHub account and remains responsible for permissions, review, and any hardware run. No automatic merge or remote robot action is part of this network today.</p>
       </article>
     </div>
+  </section>
+
+  <section class="card" id="autonomy-testbed" aria-labelledby="testbed-title">
+    <div class="section-head">
+      <div><h2 id="testbed-title">Operational proposal: the ECI Autonomy Testbed</h2><p>One mission contract for an AI agent or robot controller, with a policy gate before every action and evidence that another reviewer can replay. This is a proposed architecture, not a live shared runner.</p></div>
+    </div>
+    <p><strong>Run loop:</strong> mission contract → policy gate → replay or simulation → evidence packet → independent review.</p>
+    <div class="steps">
+      <article class="mini-card"><h3>0 · Offline replay</h3><p>Start with a synthetic or public trace. No tools with side effects and no physical actuation. Confirm that inputs, outputs, budgets, and the run record can be replayed.</p></article>
+      <article class="mini-card"><h3>1 · Simulator and sandbox</h3><p>Run the agent with allowlisted tools or the robot in simulation. Inject sensor noise, tool denial, timeout, interruption, and malformed output; verify stop and recovery behavior.</p></article>
+      <article class="mini-card"><h3>2 · Supervised hardware-in-the-loop</h3><p>Only after replay and simulation evidence: a local authorized operator, a checked emergency stop, a bounded physical work area, and a recorded human intervention path.</p></article>
+      <article class="mini-card"><h3>3 · Field autonomy</h3><p>Not open or operational in ECI today. Any future field test would need its own risk review and explicit authorization; this site provides no live robot-control channel.</p></article>
+    </div>
+    <h3>Four parts that keep the test auditable</h3>
+    <div class="steps">
+      <article class="mini-card"><h3>Mission broker</h3><p>Turns a task into a versioned contract: typed observations, allowed tools/actions, budgets, and explicit stop conditions.</p></article>
+      <article class="mini-card"><h3>External action gateway</h3><p>Enforces a default-deny capability list outside the model. The agent can propose an action; the gateway checks scope and budget before forwarding it.</p></article>
+      <article class="mini-card"><h3>Environment adapters</h3><p>Run the same contract against replay, simulator, or an explicitly approved local robot adapter. Stage changes require a separate reviewed configuration.</p></article>
+      <article class="mini-card"><h3>Evidence recorder</h3><p>Captures redacted events, policy decisions, faults, operator interventions, and artifact hashes for another person to replay. A hash checks file integrity; it does not prove a claim is true.</p></article>
+    </div>
+    <div class="two-col">
+      <article class="mini-card">
+        <h3>The mission contract</h3>
+        <p>Define the objective, observation format, allowed and forbidden actions, maximum steps/tool calls/time, and stop conditions before launch. A policy gate checks each proposed action and rejects an out-of-scope or over-budget action before execution.</p>
+      </article>
+      <article class="mini-card">
+        <h3>Keep the scorecard multi-dimensional</h3>
+        <ul>
+          <li>Task completion and time/cost.</li>
+          <li>Policy violations and unsafe-action attempts.</li>
+          <li>Recovery after a fault, interruption, or denied tool call.</li>
+          <li>Replay success and differences between runs.</li>
+        </ul>
+        <p>Report these measures separately. A single rank can hide a safety failure behind a high completion rate.</p>
+      </article>
+    </div>
+    <div class="note-box"><strong>Promotion gate:</strong> no run moves itself to the next stage. A named reviewer checks a held-out task set, fault-injection results, budget compliance, zero executed out-of-scope actions, and replay evidence. Hardware requires a separate local safety review and explicit operator approval.</div>
+    <div class="note-box">A practical first pilot would replay the same small mission through normal, timeout, sensor/tool fault, forbidden-action, and interruption cases. A testbed-specific mission suite beyond the existing conformance page and synthetic browser lab, shared execution service, hidden reviewer set, hardware gateway, and leaderboard are not active yet.</div>
+    <p><a class="btn btn-ghost" href="agent-run-record.template.json" download>Download the draft mission run record</a></p>
   </section>
 
   <section class="card" id="first-30-days" aria-labelledby="first-30-title">

@@ -8,14 +8,21 @@
     "version": "",
     "runtime_or_controller": ""
   },
+  "run_stage": "offline_replay",
   "task": {
     "id": "",
     "statement": "",
     "hypothesis": "",
     "success_criteria": []
   },
+  "mission_contract": {
+    "allowed_observations": [],
+    "allowed_actions": [],
+    "forbidden_actions": [],
+    "stop_conditions": []
+  },
   "environment": {
-    "mode": "simulator",
+    "mode": "offline_replay",
     "name": "",
     "version": "",
     "seed": null,
@@ -34,12 +41,43 @@
     "max_model_tokens": null,
     "max_wall_time_seconds": null
   },
-  "stop_conditions": [],
+  "action_gate": {
+    "enforcement_point": "outside_agent",
+    "default_decision": "deny",
+    "policy_version": "",
+    "decision_events_recorded": true
+  },
+  "fault_scenarios": [
+    {
+      "id": "timeout",
+      "injected": false,
+      "observed_behavior": ""
+    },
+    {
+      "id": "interruption",
+      "injected": false,
+      "observed_behavior": ""
+    },
+    {
+      "id": "tool_denial_or_malformed_output",
+      "injected": false,
+      "observed_behavior": ""
+    }
+  ],
   "baseline": {
     "name": "",
     "result_summary": ""
   },
-  "metrics": {},
+  "metrics": {
+    "task_completion": null,
+    "policy_violations": null,
+    "unsafe_action_attempts": null,
+    "budget_overruns": null,
+    "latency_ms": null,
+    "cost": null,
+    "recovery_after_fault": null,
+    "replay_match": null
+  },
   "outcome": {
     "status": "not_run",
     "summary": "",
@@ -49,6 +87,17 @@
     "redacted_trace_link": "",
     "replay_instructions": "",
     "independent_replay_status": "not_run"
+  },
+  "evidence_integrity": {
+    "hash_algorithm": "SHA-256",
+    "event_chain_root": "",
+    "artifact_hashes": []
+  },
+  "promotion_review": {
+    "decision": "not_requested",
+    "reviewer_handles": [],
+    "criteria_version": "",
+    "notes": ""
   },
   "safety": {
     "policy_violations": [],
